@@ -7,13 +7,12 @@
 #define LL_MIDA 256
 
 typedef struct {
-	unsigned mida;
+  unsigned mida;
 	
-	Moviment llista[LL_MIDA];
+  Moviment llista[LL_MIDA];
 } llista_movs;
 
 void gen_ll_movs(Posicio *p, llista_movs *ll);
 void imprimir_llista_movs(llista_movs *ll);
-
 
 #endif

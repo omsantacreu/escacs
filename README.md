@@ -24,8 +24,8 @@ Per executar-lo, només has d'escollir profunditat de perft
 ## ERRORS:
 
 En aquesta posició:
-8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1
-pot fer la captura del pas si la jugada es el doble pas.
+8/8/2Pp3r/8/1K3p1k/8/4P1P1/1R6 b - - 0 3
+si c5+ no veu bxc6
 
 ja ho arreglaré
 

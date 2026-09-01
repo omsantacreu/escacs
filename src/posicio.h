@@ -37,22 +37,22 @@ typedef enum {BLANC, NEGRE} Torn;
 
 typedef struct {
 	
-	U8  tauler[64];
-	U64 peces[12];
+  U8  tauler[64];
+  U64 peces[12];
 	
-	// les caselles ocupades
-	U64 ocupades[2];      // per cada color
-	U64 totes;            // totes
-	
-	U64 hash;
+  // les caselles ocupades
+  U64 ocupades[2];      // per cada color
+  U64 totes;            // totes
 
-	// primer bit el color
-	// seguents 6 bits casella enpassant
-	// següents 4 drets enroc
-	// següents 6 casella destí de l'últim moviment
-	U32 info;
+  U64 hash;
+  
+  // primer bit el color
+  // seguents 6 bits casella enpassant
+  // següents 4 drets enroc
+  // següents 6 casella destí de l'últim moviment
+  U32 info;
 	
-//	int material; // només contar el material
+  //	int material; // només contar el material
 } Posicio;
 
 

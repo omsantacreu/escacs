@@ -38,8 +38,9 @@ typedef U16 Moviment;
 
 
 typedef struct {
-	unsigned P_matada;
-	U32 inf;
+  U64 exepas;
+  unsigned P_matada;
+  U32 inf;
 } Info;
 
 

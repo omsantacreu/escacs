@@ -37,6 +37,7 @@ static U64 casellesAtacades(Posicio *p, unsigned *c_atacant) {
 
       if (atacs_peca & pos_rei) {
 	*c_atacant = escac ? C_NULA : casella_p;
+	p->info &= ~126;
 	escac = true;
       }
 
@@ -57,6 +58,8 @@ static U64 casellesAtacades(Posicio *p, unsigned *c_atacant) {
       atacant &= peces;
 
       *c_atacant = lsb(atacant);
+      if ((p->info>>1) & 63 != *c_atacant + (col ? 8 : -8))
+        p->info &= ~126;
     }
   }
 
@@ -176,7 +179,10 @@ static void genMovsPeons(Posicio *p, llista_movs *ll, U64 pEscac, U64 peces, U64
   _Bool col = p->info & 1;
   unsigned C_enpassant = (p->info >> 1) & 63;
 
-  U64 ocup_altr_col = p->ocupades[!col] | (C_enpassant ? 1ULL << C_enpassant : 0ULL);
+  U64 ocup_altr_col = C_enpassant ? 1ULL << C_enpassant : 0ULL;
+  pEscac |= ocup_altr_col;
+  ocup_altr_col |= p->ocupades[!col];
+
   U64 buides = ~p->totes;
   U16 mascara  = 0;
   U64 m;
@@ -218,7 +224,10 @@ static void genMovsPeonsC (Posicio *p,
   _Bool col = p->info & 1;
   unsigned C_enpassant = (p->info >> 1) & 63;
 
-  U64 ocup_altr_col = p->ocupades[!col] | (C_enpassant ? 1ULL << C_enpassant : 0ULL);
+  U64 ocup_altr_col = C_enpassant ? 1ULL << C_enpassant : 0ULL;
+  pEscac |= ocup_altr_col;
+  ocup_altr_col |= p->ocupades[!col];
+  
   U64 buides = ~p->totes;
   U64 m;
   U16 mascara  = 0;

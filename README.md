@@ -20,16 +20,6 @@ Per executar-lo, només has d'escollir profunditat de perft
 ./chess 5
 ```
 
-
-## ERRORS:
-
-En aquesta posició:
-8/8/2Pp3r/8/1K3p1k/8/4P1P1/1R6 b - - 0 3
-si c5+ no veu bxc6
-
-ja ho arreglaré
-
-
 ## INFO:
 
 Només he programat les funcions de fer, des fer movimnet i generar moviments
